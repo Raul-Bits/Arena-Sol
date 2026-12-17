@@ -1,0 +1,112 @@
+.area-clima {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-block: 64px;
+}
+
+.clima-cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 680px;
+}
+
+.clima-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grade-clima {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card-clima {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  border: 1px solid var(--borda);
+  border-radius: 24px;
+  background: white;
+}
+
+.rotulo-clima {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secundario);
+}
+
+.valor-clima {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+.recomendacao-clima {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  border: 1px solid var(--borda);
+}
+
+.recomendacao-clima.ideal {
+  background-color: var(--suave);
+  color: var(--escuro);
+}
+
+.recomendacao-clima.alerta {
+  background-color: #fef3c7;
+  border-color: var(--amarelo);
+  color: var(--escuro);
+}
+
+.clima-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.clima-estado,
+.clima-erro {
+  padding: 24px;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--borda);
+}
+
+.clima-erro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fee2e2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+@media (max-width: 760px) {
+  .area-clima {
+    padding-block: 32px;
+    gap: 24px;
+  }
+
+  .grade-clima {
+    grid-template-columns: 1fr;
+  }
+
+  .card-clima,
+  .recomendacao-clima {
+    padding: 20px;
+  }
+
+  .valor-clima {
+    font-size: 32px;
+  }
+}

@@ -1,7 +1,10 @@
 import './FormularioCadastro.css'
 import { useState } from 'react'
+import { Link, useOutletContext } from 'react-router-dom'
 
-const FormularioCadastro = (props) => {
+const FormularioCadastro = () => {
+  const { aoCadastrar, totalClientes } = useOutletContext()
+
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [telefone, setTelefone] = useState('')
@@ -29,7 +32,6 @@ const FormularioCadastro = (props) => {
   const cadastrarCliente = (evento) => {
     evento.preventDefault()
 
-    // Monta um objeto com os erros de cada campo.
     const novosErros = {}
     const telefoneNumerico = telefone.replace(/\D/g, '')
     const modalidadesDisponiveis = ['Beach tennis', 'Vôlei de praia', 'Futevôlei']
@@ -72,7 +74,7 @@ const FormularioCadastro = (props) => {
       modalidade: modalidade,
     }
 
-    props.aoCadastrar(novoCliente)
+    aoCadastrar(novoCliente)
     setClienteCadastrado(novoCliente)
     setMensagem('Tudo certo! Você já faz parte da Arena Sol.')
     setNome('')
@@ -97,7 +99,7 @@ const FormularioCadastro = (props) => {
             <p>{clienteCadastrado.nome}, seu interesse em {clienteCadastrado.modalidade} foi registrado com sucesso.</p>
             <p className="mensagem sucesso" role="status">{mensagem}</p>
             <button className="botao" type="button" onClick={limparFormulario}>Cadastrar outra pessoa</button>
-            <a className="botao" href="#inicio">Voltar ao início</a>
+            <Link className="botao" to="/">Voltar ao início</Link>
           </div>
         ) : (
           <form className="formulario" onSubmit={cadastrarCliente} noValidate aria-labelledby="titulo-formulario">
@@ -179,7 +181,7 @@ const FormularioCadastro = (props) => {
             <button className="botao" type="submit">Cadastrar <span aria-hidden="true">→</span></button>
           </form>
         )}
-        <p className="contador" role="status">Cadastros nesta sessão: {props.totalClientes}</p>
+        <p className="contador" role="status">Cadastros nesta sessão: {totalClientes}</p>
       </div>
     </section>
   )

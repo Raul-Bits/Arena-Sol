@@ -1,9 +1,11 @@
 import './Rodape.css'
+import { Link } from 'react-router-dom'
+
 const Rodape = (props) => {
   return (
     <footer className="rodape">
       <div className="rodape-conteudo">
-        <a href="#inicio" className="marca-rodape">{props.nomeArena}</a>
+        <Link to="/" className="marca-rodape">{props.nomeArena}</Link>
         <p>Esporte, areia e boas conexões.</p>
       </div>
     </footer>

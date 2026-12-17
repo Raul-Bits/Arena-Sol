@@ -1,4 +1,5 @@
 import './PaginaInicial.css'
+import { Link } from 'react-router-dom'
 import CardModalidade from './CardModalidade'
 import IlustracaoQuadra from './IlustracaoQuadra'
 
@@ -13,8 +14,7 @@ const PaginaInicial = () => {
             Um espaço para praticar esportes, reunir os amigos e desenvolver
             novas habilidades. Vem jogar com a gente!
           </p>
-          <a className="botao" href="#cadastro">Quero fazer parte <span aria-hidden="true">→</span></a>
-        </div>
+<Link className="botao" to="/cadastro">Quero fazer parte <span aria-hidden="true">→</span></Link>        </div>
         <IlustracaoQuadra />
       </section>
 
@@ -45,8 +45,7 @@ const PaginaInicial = () => {
         <div className="container">
           <h2 id="titulo-chamada">Seu próximo jogo começa aqui.</h2>
           <p>Cadastre seu interesse e venha fazer parte da Arena Sol.</p>
-          <a className="botao" href="#cadastro">Fazer meu cadastro <span aria-hidden="true">→</span></a>
-        </div>
+          <Link className="botao" to="/cadastro">Fazer meu cadastro <span aria-hidden="true">→</span></Link>        </div>
       </section>
     </>
   )
